@@ -8,7 +8,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate html file
         run: |
-          test -f inddex.html && echo "index.html exists" || (echo "index.html does not exist" && exit 1)
+          test -f index.html && echo "index.html exists" || (echo "index.html does not exist" && exit 1)
       - name: Validate script.js file
         run: |
           test -f script.js && echo "script.js exists" || (echo "script.js does not exist" && exit 1)
