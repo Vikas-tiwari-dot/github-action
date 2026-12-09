@@ -40,4 +40,4 @@ jobs:
         run: |
           test -f index.html && echo "index.html exists" || (echo "index.html does not exist" && exit 1)
           test -f script.js && echo "script.js exists" || (echo "script.js does not exist" && exit 1)
-          test -f data.json && echo "data.json exists" || (echo "data.json does not exist" && exit 1)
+          test -f data.json && echo "data.json existss" || (echo "data.json does not exist" && exit 1)
