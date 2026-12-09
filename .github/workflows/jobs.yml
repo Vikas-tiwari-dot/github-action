@@ -1,5 +1,8 @@
+
 name: Jobs test
-on : push
+
+on: push
+
 jobs:
   validate-html:
     runs-on: ubuntu-latest
@@ -10,11 +13,11 @@ jobs:
       - name: Validate html file
         run: |
           test -f index.html && echo "index.html exists" || (echo "index.html does not exist" && exit 1)
-      
+
       - name: Validate script.js file
         run: |
           test -f script.js && echo "script.js exists" || (echo "script.js does not exist" && exit 1)
-  
+
   validate-js:
     runs-on: ubuntu-latest
     steps:
@@ -25,12 +28,12 @@ jobs:
         run: |
           test -f script.js && echo "script.js exists" || (echo "script.js does not exist" && exit 1)
 
-      -name: validate json file
+      - name: Validate json file
         run: |
           test -f data.json && echo "data.json exists" || (echo "data.json does not exist" && exit 1)
 
   validate-code:
-  needs: [validate-html, validate-js]
+    needs: [validate-html, validate-js]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -40,4 +43,4 @@ jobs:
         run: |
           test -f index.html && echo "index.html exists" || (echo "index.html does not exist" && exit 1)
           test -f script.js && echo "script.js exists" || (echo "script.js does not exist" && exit 1)
-          test -f data.json && echo "data.json existss" || (echo "data.json does not exist" && exit 1)
+          test -f data.json && echo "data.json exists" || (echo "data.json does not exist" && exit 1)
