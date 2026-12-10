@@ -2,7 +2,11 @@
 name: First Workflow
 
 on:
-  workflow_dispatch
+  push:
+    branches:
+      - main
+      - dev
+      - qa
 
 jobs:
   first-job:
